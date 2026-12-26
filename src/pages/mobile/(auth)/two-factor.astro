@@ -1,0 +1,24 @@
+---
+import MobileAuthLayout from '../../../layouts/MobileAuthLayout.astro';
+import OtpInput from '../../../components/OtpInput.astro';
+import PrimaryButton from '../../../components/PrimaryButton.astro';
+import StatusFeedback from '../../../components/StatusFeedback.astro';
+---
+
+<MobileAuthLayout title="Mobile two-factor · TRADEPACT" identifier="/(auth)/two-factor">
+  <div>
+    <h1 class="heading">Enter your code</h1>
+    <p class="lede">Enter the 6-digit OTP. For this prototype, enter 123456.</p>
+  </div>
+  <form class="stack" id="mobile-2fa-form" novalidate>
+    <OtpInput name="mobile-2fa-otp" label="6-digit OTP" />
+    <PrimaryButton>Verify</PrimaryButton>
+  </form>
+  <StatusFeedback tone="success" id="mobile-2fa-status"><span data-status-text></span></StatusFeedback>
+  <p><button class="text-link" type="button" id="mobile-2fa-resend">Resend</button></p>
+</MobileAuthLayout>
+
+<script>
+  import { initMobileTwoFactor } from '../../../scripts/auth';
+  initMobileTwoFactor();
+</script>

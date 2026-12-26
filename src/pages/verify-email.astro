@@ -1,0 +1,27 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import OtpInput from '../components/OtpInput.astro';
+import PrimaryButton from '../components/PrimaryButton.astro';
+import StatusFeedback from '../components/StatusFeedback.astro';
+---
+
+<AuthLayout
+  title="Verify email · TRADEPACT"
+  panelTitle="One code, then you are in."
+  panelCopy="Enter the 6-digit code from your inbox."
+>
+  <p class="eyebrow">Verify email</p>
+  <h1 class="heading">Confirm your email</h1>
+  <p class="lede">Enter the 6-digit verification code. For this prototype, enter 123456.</p>
+  <form class="stack" id="verify-email-form" style="margin-top:24px" novalidate>
+    <OtpInput name="verify-otp" />
+    <PrimaryButton>Confirm</PrimaryButton>
+  </form>
+  <StatusFeedback tone="success" id="verify-status"><span data-status-text></span></StatusFeedback>
+  <p style="margin-top:16px"><button class="text-link" type="button" id="verify-resend">Resend</button></p>
+</AuthLayout>
+
+<script>
+  import { initVerifyEmail } from '../scripts/auth';
+  initVerifyEmail();
+</script>

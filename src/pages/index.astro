@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+import { APPLE_SIGN_IN_ENABLED } from '../data/config';
+
+const webAuth = [
+  { href: '/auth', label: 'Log in', id: '/auth · login' },
+  { href: '/auth?view=signup', label: 'Sign up', id: '/auth · signup' },
+  { href: '/auth?view=otp', label: 'Email OTP after signup', id: '/auth · email OTP' },
+  { href: '/auth?view=2fa', label: 'Two-factor authentication', id: '/auth · 2FA' },
+  { href: '/auth/forgot-password', label: 'Forgot password', id: '/auth/forgot-password' },
+  { href: '/auth/reset-password', label: 'Reset password', id: '/auth/reset-password' },
+  { href: '/auth/check-email', label: 'Check email', id: '/auth/check-email' },
+  { href: '/auth/check-email?phone=1', label: 'Check email · SMS verification', id: '/auth/check-email · phone' },
+  { href: '/auth/verified', label: 'Email verified', id: '/auth/verified' },
+  { href: '/verify-email', label: 'Verify email', id: '/verify-email' },
+  { href: '/auth/confirm?state=processing', label: 'Magic-link callback · processing', id: '/auth/confirm · processing' },
+  { href: '/auth/confirm?state=success', label: 'Magic-link callback · success', id: '/auth/confirm · success' },
+  { href: '/auth/confirm?state=error', label: 'Magic-link callback · error', id: '/auth/confirm · error' },
+  { href: '/auth/callback?state=processing', label: 'OAuth callback · processing', id: '/auth/callback · processing' },
+  { href: '/auth/callback?state=success', label: 'OAuth callback · success', id: '/auth/callback · success' },
+  { href: '/auth/callback?state=error', label: 'OAuth callback · error', id: '/auth/callback · error' },
+];
+
+const mobileAuth = [
+  { href: '/mobile/(auth)/login?platform=android', label: 'Log in · Android', id: '/(auth)/login · Android' },
+  { href: '/mobile/(auth)/login?platform=ios', label: 'Log in · iOS', id: '/(auth)/login · iOS' },
+  { href: '/mobile/(auth)/forgot-password', label: 'Forgot password', id: '/(auth)/forgot-password' },
+  { href: '/mobile/(auth)/reset-password', label: 'Reset password', id: '/(auth)/reset-password' },
+  { href: '/mobile/(auth)/two-factor', label: 'Two-factor', id: '/(auth)/two-factor' },
+  { href: '/mobile/verify-email', label: 'Verify email', id: '/verify-email' },
+  { href: '/mobile/auth-callback?state=processing', label: 'Auth callback · processing', id: '/auth-callback · processing' },
+  { href: '/mobile/auth-callback?state=success', label: 'Auth callback · success', id: '/auth-callback · success' },
+  { href: '/mobile/auth-callback?state=error', label: 'Auth callback · error', id: '/auth-callback · error' },
+];
+
+const onboarding = [
+  { href: '/onboarding?step=1', label: 'Web · Business', id: '/onboarding · step 1' },
+  { href: '/onboarding?step=2', label: 'Web · Tax', id: '/onboarding · step 2' },
+  { href: '/onboarding?step=3', label: 'Web · Payments', id: '/onboarding · step 3' },
+  { href: '/onboarding?step=4', label: 'Web · Terms', id: '/onboarding · step 4' },
+  { href: '/onboarding/first-quote', label: 'Web · First quote', id: '/onboarding/first-quote' },
+  { href: '/mobile/onboarding?step=1', label: 'Mobile · Business', id: '/onboarding · mobile step 1' },
+  { href: '/mobile/onboarding?step=2', label: 'Mobile · Tax', id: '/onboarding · mobile step 2' },
+  { href: '/mobile/onboarding?step=3', label: 'Mobile · Payments', id: '/onboarding · mobile step 3' },
+  { href: '/mobile/onboarding?step=4', label: 'Mobile · Terms', id: '/onboarding · mobile step 4' },
+  { href: '/mobile/first-quote', label: 'Mobile · First quote', id: '/first-quote' },
+  { href: '/complete', label: 'Prototype complete', id: 'Dashboard action end state' },
+];
+---
+
+<BaseLayout title="TRADEPACT preview index">
+  <div class="preview-page">
+    <div class="preview-hero">
+      <Logo />
+      <h1 class="heading">Preview index</h1>
+      <p class="lede">
+        Open any screen or authentication state. Apple sign-in is currently
+        {APPLE_SIGN_IN_ENABLED ? ' enabled' : ' hidden'}. Prototype OTP: 123456.
+      </p>
+    </div>
+
+    <div class="preview-grid">
+      <section class="preview-section">
+        <h2>Web authentication</h2>
+        <ul class="preview-list">
+          {webAuth.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+              <code>{item.id}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="preview-section">
+        <h2>Mobile authentication</h2>
+        <ul class="preview-list">
+          {mobileAuth.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+              <code>{item.id}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="preview-section">
+        <h2>Onboarding and first quote</h2>
+        <ul class="preview-list">
+          {onboarding.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+              <code>{item.id}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

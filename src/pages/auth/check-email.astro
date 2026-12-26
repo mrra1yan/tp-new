@@ -1,0 +1,36 @@
+---
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import PrimaryButton from '../../components/PrimaryButton.astro';
+import SecondaryButton from '../../components/SecondaryButton.astro';
+import OtpInput from '../../components/OtpInput.astro';
+import StatusFeedback from '../../components/StatusFeedback.astro';
+---
+
+<AuthLayout
+  title="Check email · TRADEPACT"
+  panelTitle="The link is in your inbox."
+  panelCopy="Open the email, or verify by phone if that is easier on site."
+>
+  <p class="eyebrow">Email verification</p>
+  <h1 class="heading">Check your email</h1>
+  <p class="lede">We sent a verification message. Open the link, or resend it if it has not arrived.</p>
+  <div class="stack" style="margin-top:24px">
+    <PrimaryButton type="button" id="open-magic-link">Open verification link</PrimaryButton>
+    <SecondaryButton type="button" id="resend-email" block>Resend email</SecondaryButton>
+    <SecondaryButton type="button" id="verify-phone" block>Verify by phone instead</SecondaryButton>
+  </div>
+  <StatusFeedback tone="success" id="check-status"><span data-status-text></span></StatusFeedback>
+  <form class="stack" id="sms-form" style="margin-top:24px" novalidate>
+    <div id="phone-verify" hidden>
+      <OtpInput name="sms-otp" label="6-digit SMS code" />
+      <div style="margin-top:16px">
+        <PrimaryButton>Confirm SMS code</PrimaryButton>
+      </div>
+    </div>
+  </form>
+</AuthLayout>
+
+<script>
+  import { initCheckEmail } from '../../scripts/auth';
+  initCheckEmail();
+</script>

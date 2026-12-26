@@ -1,0 +1,44 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title: string;
+  panelTitle: string;
+  panelCopy: string;
+}
+
+const { title, panelTitle, panelCopy } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="auth-shell">
+    <div class="auth-form-col">
+      <Logo />
+      <div class="auth-form-wrap">
+        <slot />
+      </div>
+    </div>
+    <aside class="auth-panel" aria-hidden="true">
+      <div class="auth-panel-photo"></div>
+      <div class="auth-panel-grid"></div>
+      <div>
+        <Logo invert />
+        <h2>{panelTitle}</h2>
+        <p>{panelCopy}</p>
+      </div>
+      <div class="panel-quote">
+        <header>
+          <span>QUOTE TP-1042</span>
+          <span class="money">£2,448.00</span>
+        </header>
+        <div>Helen Cartwright · York</div>
+        <div class="muted">Rear kitchen rewire</div>
+        <div class="sum">
+          <span>Deposit due</span>
+          <span class="money">£612.00</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

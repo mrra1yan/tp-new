@@ -1,0 +1,13 @@
+---
+interface Props {
+  compact?: boolean;
+  invert?: boolean;
+}
+
+const { compact = false, invert = false } = Astro.props;
+---
+
+<a class:list={['logo', { 'logo-invert': invert }]} href="/" aria-label="TRADEPACT preview index">
+  <img src="/tradepact-mark.svg" alt="" width="28" height="28" />
+  {!compact && <span>TRADEPACT</span>}
+</a>

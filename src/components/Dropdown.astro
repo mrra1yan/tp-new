@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import ValidationMessage from './ValidationMessage.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  options: readonly string[] | string[];
+  required?: boolean;
+  placeholder?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  options,
+  required = false,
+  placeholder = 'Select',
+} = Astro.props;
+---
+
+<div class="field">
+  <label class="field-label" for={id}>
+    {label}{required && <span class="req" aria-hidden="true">*</span>}
+  </label>
+  <div class="select-wrap">
+    <select class="select" id={id} name={name} required={required}>
+      <option value="">{placeholder}</option>
+      {options.map((option) => <option value={option}>{option}</option>)}
+    </select>
+    <Icon name="chevron" />
+  </div>
+  <ValidationMessage id={`${id}-error`} />
+</div>

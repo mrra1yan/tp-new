@@ -1,0 +1,24 @@
+---
+import MobileAuthLayout from '../../layouts/MobileAuthLayout.astro';
+import OtpInput from '../../components/OtpInput.astro';
+import PrimaryButton from '../../components/PrimaryButton.astro';
+import StatusFeedback from '../../components/StatusFeedback.astro';
+---
+
+<MobileAuthLayout title="Mobile verify email · TRADEPACT" identifier="/verify-email">
+  <div>
+    <h1 class="heading">Verify email</h1>
+    <p class="lede">Enter the 6-digit OTP. For this prototype, enter 123456.</p>
+  </div>
+  <form class="stack" id="mobile-verify-form" novalidate>
+    <OtpInput name="mobile-verify-otp" label="6-digit OTP" />
+    <PrimaryButton>Confirm</PrimaryButton>
+  </form>
+  <StatusFeedback tone="success" id="mobile-verify-status"><span data-status-text></span></StatusFeedback>
+  <p><button class="text-link" type="button" id="mobile-verify-resend">Resend</button></p>
+</MobileAuthLayout>
+
+<script>
+  import { initMobileVerify } from '../../scripts/auth';
+  initMobileVerify();
+</script>

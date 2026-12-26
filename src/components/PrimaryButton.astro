@@ -1,0 +1,13 @@
+---
+interface Props {
+  type?: 'button' | 'submit';
+  id?: string;
+  block?: boolean;
+}
+
+const { type = 'submit', id, block = true } = Astro.props;
+---
+
+<button class:list={['btn', 'btn-primary', { 'btn-block': block }]} type={type} id={id}>
+  <slot />
+</button>

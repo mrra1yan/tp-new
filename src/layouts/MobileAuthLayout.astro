@@ -1,0 +1,45 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title: string;
+  identifier: string;
+  platform?: 'android' | 'ios';
+  showPlatform?: boolean;
+  androidHref?: string;
+  iosHref?: string;
+}
+
+const {
+  title,
+  identifier,
+  platform = 'android',
+  showPlatform = false,
+  androidHref,
+  iosHref,
+} = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="mobile-auth-page">
+    <div class="mobile-auth-frame">
+      <div class="mobile-preview-bar">
+        <div>
+          <div>Mobile preview</div>
+          <code>{identifier}</code>
+        </div>
+        {showPlatform && androidHref && iosHref && (
+          <div class="platform-switch" role="navigation" aria-label="Device preview">
+            <a href={androidHref} aria-current={platform === 'android' ? 'page' : undefined}>Android</a>
+            <a href={iosHref} aria-current={platform === 'ios' ? 'page' : undefined}>iOS</a>
+          </div>
+        )}
+      </div>
+      <Logo />
+      <div style="margin-top: 28px; display: grid; gap: 18px; flex: 1;">
+        <slot />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  tone?: 'success' | 'error' | 'info' | 'warning';
+  id?: string;
+}
+
+const { tone = 'info', id } = Astro.props;
+---
+
+<div class:list={['status', `status-${tone}`]} id={id} role="status" hidden>
+  <slot />
+</div>

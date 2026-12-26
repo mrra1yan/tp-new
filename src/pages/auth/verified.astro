@@ -1,0 +1,25 @@
+---
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import Icon from '../../components/Icon.astro';
+---
+
+<AuthLayout
+  title="Email verified · TRADEPACT"
+  panelTitle="You are verified."
+  panelCopy="Next we will set up your business so the first quote is ready."
+>
+  <div class="status status-success" role="status">
+    <Icon name="check" />
+    <div>
+      <strong>Email verified</strong>
+      <p style="margin:4px 0 0">Taking you to onboarding…</p>
+    </div>
+  </div>
+  <h1 class="heading" style="margin-top:20px">You are in.</h1>
+  <p class="lede">This prototype continues to business setup automatically.</p>
+</AuthLayout>
+
+<script>
+  import { initVerified } from '../../scripts/auth';
+  initVerified();
+</script>

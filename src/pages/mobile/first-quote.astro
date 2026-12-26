@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../../components/Logo.astro';
+import QuotePreview from '../../components/QuotePreview.astro';
+import PrimaryButton from '../../components/PrimaryButton.astro';
+import SecondaryButton from '../../components/SecondaryButton.astro';
+import StatusFeedback from '../../components/StatusFeedback.astro';
+---
+
+<BaseLayout title="Mobile first quote · TRADEPACT">
+  <div class="mobile-auth-page">
+    <div class="mobile-auth-frame">
+      <div class="mobile-preview-bar">
+        <div>
+          <div>Mobile preview</div>
+          <code>/first-quote</code>
+        </div>
+      </div>
+      <Logo />
+      <div class="stack" style="margin-top:20px">
+        <h1 class="heading">Your first quote</h1>
+        <QuotePreview />
+        <PrimaryButton type="button" id="quote-sms">Text it to me</PrimaryButton>
+        <SecondaryButton type="button" id="quote-email" block>Email it instead</SecondaryButton>
+        <button class="text-link" type="button" id="quote-skip">Skip, take me to my dashboard</button>
+        <StatusFeedback tone="success" id="quote-status"><span data-status-text></span></StatusFeedback>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initQuote } from '../../scripts/quote';
+  initQuote('/complete');
+</script>

@@ -1,0 +1,56 @@
+---
+import MobileAuthLayout from '../../../layouts/MobileAuthLayout.astro';
+import EmailInput from '../../../components/EmailInput.astro';
+import PasswordInput from '../../../components/PasswordInput.astro';
+import Checkbox from '../../../components/Checkbox.astro';
+import PrimaryButton from '../../../components/PrimaryButton.astro';
+import SocialLoginButton from '../../../components/SocialLoginButton.astro';
+import { APPLE_SIGN_IN_ENABLED } from '../../../data/config';
+
+---
+
+<MobileAuthLayout
+  title="Mobile log in · TRADEPACT"
+  identifier="/(auth)/login"
+  platform="android"
+  showPlatform
+  androidHref="/mobile/(auth)/login?platform=android"
+  iosHref="/mobile/(auth)/login?platform=ios"
+>
+  <div>
+    <h1 class="heading">Back On It.</h1>
+    <p class="lede">Log in to TRADEPACT.</p>
+  </div>
+  <form class="stack" id="mobile-login-form" novalidate>
+    <EmailInput id="mobile-email" />
+    <PasswordInput id="mobile-password" name="password" label="Password" />
+    <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <Checkbox id="mobile-keep" name="keepSignedIn">Keep me signed in</Checkbox>
+      <a href="/mobile/(auth)/forgot-password">Forgot password?</a>
+    </div>
+    <PrimaryButton>Log in</PrimaryButton>
+  </form>
+  <div class="or-rule">or</div>
+  <div class="stack-sm">
+    <SocialLoginButton provider="google" href="/mobile/auth-callback" />
+    {APPLE_SIGN_IN_ENABLED && <SocialLoginButton provider="apple" href="/mobile/auth-callback" />}
+  </div>
+  <p data-android-signup>Need an account? <a href="/auth?view=signup">Sign up</a> opens the website.</p>
+</MobileAuthLayout>
+
+<script>
+  import { initMobileLogin } from '../../../scripts/auth';
+  initMobileLogin();
+
+  const platform = new URLSearchParams(window.location.search).get('platform') === 'ios' ? 'ios' : 'android';
+  document.querySelectorAll<HTMLAnchorElement>('.platform-switch a').forEach((link) => {
+    const isIos = link.textContent?.trim() === 'iOS';
+    if ((platform === 'ios' && isIos) || (platform === 'android' && !isIos)) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+  const signup = document.querySelector<HTMLElement>('[data-android-signup]');
+  if (signup) signup.hidden = platform === 'ios';
+</script>

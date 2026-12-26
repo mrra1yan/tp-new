@@ -1,0 +1,51 @@
+---
+import ValidationMessage from './ValidationMessage.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+  autocomplete?: string;
+  placeholder?: string;
+  hint?: string;
+  inputmode?: string;
+  maxlength?: number;
+  value?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  autocomplete,
+  placeholder,
+  hint,
+  inputmode,
+  maxlength,
+  value,
+} = Astro.props;
+---
+
+<div class="field">
+  <label class="field-label" for={id}>
+    {label}{required && <span class="req" aria-hidden="true">*</span>}
+  </label>
+  <input
+    class="input"
+    id={id}
+    name={name}
+    type={type}
+    required={required}
+    autocomplete={autocomplete}
+    placeholder={placeholder}
+    inputmode={inputmode}
+    maxlength={maxlength}
+    value={value}
+  />
+  {hint && <p class="field-hint">{hint}</p>}
+  <ValidationMessage id={`${id}-error`} />
+</div>

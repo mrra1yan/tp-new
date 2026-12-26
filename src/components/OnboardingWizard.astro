@@ -1,0 +1,138 @@
+---
+import TextInput from './TextInput.astro';
+import EmailInput from './EmailInput.astro';
+import PhoneInput from './PhoneInput.astro';
+import Dropdown from './Dropdown.astro';
+import RadioSelection from './RadioSelection.astro';
+import Textarea from './Textarea.astro';
+import FileUpload from './FileUpload.astro';
+import PrimaryButton from './PrimaryButton.astro';
+import SecondaryButton from './SecondaryButton.astro';
+import StatusFeedback from './StatusFeedback.astro';
+import { BUSINESS_TYPES, DEPOSIT_OPTIONS, PRIMARY_TRADES } from '../data/trades';
+
+interface Props {
+  firstStep?: number;
+}
+
+const { firstStep = 1 } = Astro.props;
+---
+
+<section data-onboard-step="1" hidden={firstStep !== 1}>
+  <p class="eyebrow">Step 1 of 4</p>
+  <h1 class="heading">Tell us about your business</h1>
+  <form class="stack" data-onboard-form="1" style="margin-top:24px" novalidate>
+    <TextInput id="trading-name" name="tradingName" label="Trading name" required autocomplete="organization" />
+    <Dropdown id="business-type" name="businessType" label="Business type" options={BUSINESS_TYPES} placeholder="Select business type" />
+    <Dropdown id="primary-trade" name="primaryTrade" label="Primary trade" options={PRIMARY_TRADES} placeholder="Select your trade" />
+    <div id="custom-trade-field" hidden>
+      <TextInput id="custom-trade" name="customTrade" label="Your trade" />
+    </div>
+    <PhoneInput id="business-phone" name="phone" label="Phone number" />
+    <EmailInput id="business-email" name="businessEmail" label="Email address" required={false} />
+    <div class="field">
+      <label class="field-label" for="address-search">Find your business address</label>
+      <input class="input" id="address-search" name="addressSearch" type="search" placeholder="Start typing a street or postcode" autocomplete="off" />
+      <ul class="address-results" id="address-results" hidden></ul>
+    </div>
+    <TextInput id="address-line1" name="addressLine1" label="Business address (line 1)" required autocomplete="address-line1" />
+    <div class="row-2">
+      <TextInput id="address-city" name="city" label="Town / city" autocomplete="address-level2" />
+      <TextInput id="address-postcode" name="postcode" label="Postcode" required autocomplete="postal-code" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" data-onboard-skip>Skip onboarding</button>
+      <PrimaryButton>Continue</PrimaryButton>
+    </div>
+  </form>
+</section>
+
+<section data-onboard-step="2" hidden={firstStep !== 2}>
+  <p class="eyebrow">Step 2 of 4</p>
+  <h1 class="heading">Tax</h1>
+  <form class="stack" data-onboard-form="2" style="margin-top:24px" novalidate>
+    <RadioSelection
+      name="vatRegistered"
+      legend="Are you VAT-registered?"
+      options={[
+        { value: 'no', label: 'No, not yet' },
+        { value: 'yes', label: 'Yes' },
+      ]}
+    />
+    <div id="vat-number-field" hidden>
+      <TextInput id="vat-number" name="vatNumber" label="VAT registration number" placeholder="GB123456789" />
+    </div>
+    <RadioSelection
+      name="vatRate"
+      legend="Default VAT rate"
+      columns={3}
+      options={[
+        { value: '0%', label: '0%' },
+        { value: '5%', label: '5%' },
+        { value: '20%', label: '20%' },
+      ]}
+      value="20%"
+    />
+    <RadioSelection
+      name="subcontractors"
+      legend="Do you hire subcontractors?"
+      options={[
+        { value: 'yes', label: 'Yes' },
+        { value: 'no', label: 'No' },
+      ]}
+    />
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" data-onboard-back>Back</button>
+      <button class="btn btn-secondary" type="button" data-onboard-skip>Skip onboarding</button>
+      <PrimaryButton>Continue</PrimaryButton>
+    </div>
+  </form>
+</section>
+
+<section data-onboard-step="3" hidden={firstStep !== 3}>
+  <p class="eyebrow">Step 3 of 4</p>
+  <h1 class="heading">Add your bank details</h1>
+  <form class="stack" data-onboard-form="3" style="margin-top:24px" novalidate>
+    <RadioSelection
+      name="deposit"
+      legend="Default deposit"
+      columns={5}
+      options={DEPOSIT_OPTIONS.map((value) => ({ value, label: value }))}
+      value="25%"
+    />
+    <TextInput id="account-name" name="accountName" label="Account name" autocomplete="name" />
+    <TextInput id="sort-code" name="sortCode" label="Sort code" placeholder="00-00-00" inputmode="numeric" maxlength={8} />
+    <TextInput id="account-number" name="accountNumber" label="Account number" placeholder="12345678" inputmode="numeric" maxlength={8} />
+    <div class="stack-sm">
+      <p class="field-label">Optional: Card and Pay by Bank / Stripe setup</p>
+      <SecondaryButton type="button" id="stripe-setup" block>Set up card and Pay by Bank</SecondaryButton>
+      <StatusFeedback tone="success" id="stripe-status"><span data-status-text></span></StatusFeedback>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" data-onboard-back>Back</button>
+      <PrimaryButton>Continue</PrimaryButton>
+    </div>
+  </form>
+</section>
+
+<section data-onboard-step="4" hidden={firstStep !== 4}>
+  <p class="eyebrow">Step 4 of 4</p>
+  <h1 class="heading">Your terms & conditions</h1>
+  <form class="stack" data-onboard-form="4" style="margin-top:24px" novalidate>
+    <FileUpload />
+    <TextInput id="terms-title" name="termsTitle" label="Document title" placeholder="Standard terms of business" />
+    <Textarea
+      id="terms-text"
+      name="termsText"
+      label="Your terms"
+      placeholder="Paste your payment terms, cancellation rules and warranty notes."
+    />
+    <SecondaryButton type="button" id="save-terms-pdf" block>Save pasted terms as PDF</SecondaryButton>
+    <StatusFeedback tone="success" id="terms-status"><span data-status-text></span></StatusFeedback>
+    <div class="form-actions">
+      <button class="btn btn-secondary" type="button" data-onboard-back>Back</button>
+      <button class="btn btn-secondary" type="button" data-onboard-skip>I'll do this later</button>
+      <PrimaryButton>Finish setup</PrimaryButton>
+    </div>
+  </form>
+</section>

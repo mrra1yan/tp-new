@@ -1,0 +1,30 @@
+---
+import TextInput from './TextInput.astro';
+
+interface Props {
+  id?: string;
+  name?: string;
+  label?: string;
+  required?: boolean;
+  value?: string;
+}
+
+const {
+  id = 'email',
+  name = 'email',
+  label = 'Email',
+  required = true,
+  value,
+} = Astro.props;
+---
+
+<TextInput
+  id={id}
+  name={name}
+  label={label}
+  type="email"
+  required={required}
+  autocomplete="email"
+  placeholder="name@company.co.uk"
+  value={value}
+/>

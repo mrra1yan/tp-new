@@ -1,0 +1,104 @@
+---
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import EmailInput from '../../components/EmailInput.astro';
+import PasswordInput from '../../components/PasswordInput.astro';
+import PasswordStrength from '../../components/PasswordStrength.astro';
+import TextInput from '../../components/TextInput.astro';
+import PhoneInput from '../../components/PhoneInput.astro';
+import Checkbox from '../../components/Checkbox.astro';
+import PrimaryButton from '../../components/PrimaryButton.astro';
+import SocialLoginButton from '../../components/SocialLoginButton.astro';
+import OtpInput from '../../components/OtpInput.astro';
+import TabSelector from '../../components/TabSelector.astro';
+import StatusFeedback from '../../components/StatusFeedback.astro';
+import { APPLE_SIGN_IN_ENABLED } from '../../data/config';
+---
+
+<AuthLayout
+  title="Log in · TRADEPACT"
+  panelTitle="Quotes that get signed on site."
+  panelCopy="Price the job, take a deposit and keep the paperwork in one place."
+>
+  <section data-auth-view="login">
+    <p class="eyebrow">Welcome back</p>
+    <h1 class="heading">Back On It.</h1>
+    <p class="lede">Log in to pick up your quotes and jobs.</p>
+    <form class="stack" id="login-form" style="margin-top:24px" novalidate>
+      <EmailInput id="login-email" />
+      <PasswordInput id="login-password" name="password" label="Password" />
+      <div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;">
+        <Checkbox id="keep-signed-in" name="keepSignedIn">Keep me signed in</Checkbox>
+        <a href="/auth/forgot-password">Forgot password?</a>
+      </div>
+      <PrimaryButton>Log in</PrimaryButton>
+    </form>
+    <div class="or-rule" style="margin:20px 0">or</div>
+    <div class="stack-sm">
+      <SocialLoginButton provider="google" />
+      {APPLE_SIGN_IN_ENABLED && <SocialLoginButton provider="apple" />}
+    </div>
+    <p style="margin-top:20px">New to TRADEPACT? <a href="/auth?view=signup" data-auth-goto="signup">Sign up</a></p>
+  </section>
+
+  <section data-auth-view="signup" hidden>
+    <p class="eyebrow">Create your account</p>
+    <h1 class="heading">Price Your First Job Today.</h1>
+    <form class="stack" id="signup-form" style="margin-top:24px" novalidate>
+      <div class="row-2">
+        <TextInput id="first-name" name="firstName" label="First name" required autocomplete="given-name" />
+        <TextInput id="last-name" name="lastName" label="Last name" required autocomplete="family-name" />
+      </div>
+      <EmailInput id="signup-email" />
+      <PhoneInput id="signup-mobile" name="mobile" label="Mobile number" required />
+      <PasswordInput id="signup-password" name="password" label="Password" autocomplete="new-password" minlength={8} />
+      <PasswordStrength forId="signup-password" />
+      <Checkbox id="signup-consent" name="consent" required>
+        I agree to the <a href="#terms">Terms & Conditions</a> and <a href="#privacy">Privacy Policy</a>
+      </Checkbox>
+      <p class="field-error" id="signup-consent-error" hidden></p>
+      <PrimaryButton>Sign up</PrimaryButton>
+    </form>
+    <div class="or-rule" style="margin:20px 0">or</div>
+    <div class="stack-sm">
+      <SocialLoginButton provider="google" />
+      {APPLE_SIGN_IN_ENABLED && <SocialLoginButton provider="apple" />}
+    </div>
+    <p style="margin-top:20px">Already have an account? <a href="/auth" data-auth-goto="login">Log in</a></p>
+  </section>
+
+  <section data-auth-view="otp" hidden>
+    <p class="eyebrow">Check your email</p>
+    <h1 class="heading">Enter your code.</h1>
+    <p class="lede">We sent a 6-digit verification code to your email. For this prototype, enter 123456.</p>
+    <form class="stack" id="otp-form" style="margin-top:24px" novalidate>
+      <OtpInput name="otp" />
+      <PrimaryButton>Verify</PrimaryButton>
+    </form>
+    <StatusFeedback tone="success" id="otp-status"><span data-status-text></span></StatusFeedback>
+    <p class="inline-links">
+      <button class="text-link" type="button" id="otp-resend">Resend code</button>
+      <button class="text-link" type="button" id="otp-change-email">Change email</button>
+    </p>
+  </section>
+
+  <section data-auth-view="2fa" hidden>
+    <p class="eyebrow">Two-factor authentication</p>
+    <h1 class="heading">Confirm it is you.</h1>
+    <p class="lede">Send a 6-digit code by email or SMS. For this prototype, enter 123456.</p>
+    <div style="margin-top:20px">
+      <TabSelector name="twofa" tabs={[{ id: 'email', label: 'Email' }, { id: 'sms', label: 'SMS' }]} />
+    </div>
+    <form class="stack" id="twofa-form" style="margin-top:20px" novalidate>
+      <button class="btn btn-secondary btn-block" type="button" id="twofa-send">Send code</button>
+      <OtpInput name="twofa-otp" />
+      <PrimaryButton>Verify</PrimaryButton>
+    </form>
+    <StatusFeedback tone="success" id="twofa-status"><span data-status-text></span></StatusFeedback>
+    <p style="margin-top:16px"><button class="text-link" type="button" id="twofa-resend">Resend</button></p>
+  </section>
+</AuthLayout>
+
+<script>
+  import { initAuthPage } from '../../scripts/auth';
+  initAuthPage();
+</script>

@@ -1,0 +1,24 @@
+---
+import MobileAuthLayout from '../../layouts/MobileAuthLayout.astro';
+---
+
+<MobileAuthLayout title="Mobile auth callback · TRADEPACT" identifier="/auth-callback">
+  <div id="callback-processing">
+    <h1 class="heading">Signing you in…</h1>
+    <p class="lede">Completing the OAuth handoff.</p>
+  </div>
+  <div id="callback-success" hidden>
+    <h1 class="heading">You are signed in.</h1>
+    <p class="lede">Continuing to onboarding.</p>
+  </div>
+  <div id="callback-error" hidden>
+    <h1 class="heading">Sign-in did not complete.</h1>
+    <p class="lede">Return to log in and try again.</p>
+    <p><a href="/mobile/(auth)/login">Back to log in</a></p>
+  </div>
+</MobileAuthLayout>
+
+<script>
+  import { initCallback } from '../../scripts/auth';
+  initCallback('mobile');
+</script>

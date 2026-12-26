@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../../components/Logo.astro';
+import StepProgress from '../../components/StepProgress.astro';
+import OnboardingWizard from '../../components/OnboardingWizard.astro';
+
+const step = Number(Astro.url.searchParams.get('step') || '1') || 1;
+const safeStep = Math.min(4, Math.max(1, step));
+---
+
+<BaseLayout title="Mobile onboarding · TRADEPACT">
+  <div class="mobile-auth-page">
+    <div class="mobile-auth-frame">
+      <div class="mobile-preview-bar">
+        <div>
+          <div>Mobile preview</div>
+          <code>/onboarding</code>
+        </div>
+      </div>
+      <Logo />
+      <div style="margin: 18px 0 8px;">
+        <StepProgress current={safeStep} />
+      </div>
+      <OnboardingWizard firstStep={safeStep} />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initOnboarding } from '../../scripts/onboarding';
+  initOnboarding({
+    base: '/mobile/onboarding',
+    skipHref: '/mobile/first-quote',
+    finishHref: '/mobile/first-quote',
+  });
+</script>

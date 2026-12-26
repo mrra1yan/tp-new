@@ -1,0 +1,29 @@
+---
+import ValidationMessage from './ValidationMessage.astro';
+
+interface Props {
+  name?: string;
+  label?: string;
+}
+
+const { name = 'otp', label = '6-digit verification code' } = Astro.props;
+---
+
+<div class="field">
+  <span class="field-label" id={`${name}-label`}>{label}</span>
+  <div class="otp" data-otp role="group" aria-labelledby={`${name}-label`}>
+    {Array.from({ length: 6 }).map((_, i) => (
+      <input
+        type="text"
+        inputmode="numeric"
+        maxlength="1"
+        pattern="[0-9]*"
+        autocomplete={i === 0 ? 'one-time-code' : 'off'}
+        aria-label={`Digit ${i + 1} of 6`}
+        data-otp-digit
+      />
+    ))}
+  </div>
+  <input type="hidden" name={name} data-otp-value />
+  <ValidationMessage id={`${name}-error`} />
+</div>

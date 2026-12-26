@@ -1,0 +1,37 @@
+---
+import OnboardingLayout from '../../layouts/OnboardingLayout.astro';
+import OnboardingWizard from '../../components/OnboardingWizard.astro';
+
+const step = Number(Astro.url.searchParams.get('step') || '1') || 1;
+const titles = [
+  'Tell us about your business',
+  'Tax',
+  'Add your bank details',
+  'Your terms & conditions',
+];
+const copies = [
+  'These details appear on every quote you send.',
+  'VAT and CIS choices shape how totals are shown.',
+  'Bank details stay optional until you want to get paid.',
+  'Upload a PDF or paste the terms your clients already know.',
+];
+const safeStep = Math.min(4, Math.max(1, step));
+---
+
+<OnboardingLayout
+  title="Onboarding · TRADEPACT"
+  step={safeStep}
+  asideTitle={titles[safeStep - 1]}
+  asideCopy={copies[safeStep - 1]}
+>
+  <OnboardingWizard firstStep={safeStep} />
+</OnboardingLayout>
+
+<script>
+  import { initOnboarding } from '../../scripts/onboarding';
+  initOnboarding({
+    base: '/onboarding',
+    skipHref: '/onboarding/first-quote',
+    finishHref: '/onboarding/first-quote',
+  });
+</script>

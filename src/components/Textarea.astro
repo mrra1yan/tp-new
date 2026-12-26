@@ -1,0 +1,19 @@
+---
+import ValidationMessage from './ValidationMessage.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  placeholder?: string;
+  rows?: number;
+}
+
+const { id, name, label, placeholder, rows = 6 } = Astro.props;
+---
+
+<div class="field">
+  <label class="field-label" for={id}>{label}</label>
+  <textarea class="textarea" id={id} name={name} rows={rows} placeholder={placeholder}></textarea>
+  <ValidationMessage id={`${id}-error`} />
+</div>

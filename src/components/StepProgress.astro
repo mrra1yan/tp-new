@@ -1,0 +1,21 @@
+---
+interface Props {
+  current: number;
+}
+
+const { current } = Astro.props;
+const steps = ['Business', 'Tax', 'Payments', 'Terms'];
+---
+
+<nav class="steps" aria-label="Onboarding progress">
+  {steps.map((label, i) => {
+    const n = i + 1;
+    const state = n < current ? 'is-done' : n === current ? 'is-current' : '';
+    return (
+      <div class:list={['step', state]} aria-current={n === current ? 'step' : undefined}>
+        <div class="step-bar"></div>
+        <div class="step-label">{n}. {label}</div>
+      </div>
+    );
+  })}
+</nav>

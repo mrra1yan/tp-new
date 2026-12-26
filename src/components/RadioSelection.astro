@@ -1,0 +1,33 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  name: string;
+  legend: string;
+  options: Option[];
+  columns?: 2 | 3 | 5;
+  value?: string;
+}
+
+const { name, legend, options, columns = 2, value } = Astro.props;
+---
+
+<fieldset class="field">
+  <legend class="field-label">{legend}</legend>
+  <div class:list={['choice-grid', `cols-${columns}`]}>
+    {options.map((option) => (
+      <label class="choice-tile">
+        <input
+          type="radio"
+          name={name}
+          value={option.value}
+          checked={value === option.value}
+        />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>

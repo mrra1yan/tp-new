@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import ValidationMessage from './ValidationMessage.astro';
+
+interface Props {
+  id?: string;
+  name?: string;
+  label?: string;
+}
+
+const { id = 'tcs-file', name = 'tcsFile', label = 'Upload T&Cs PDF' } = Astro.props;
+---
+
+<div class="field">
+  <span class="field-label" id={`${id}-label`}>{label}</span>
+  <div class="file-drop">
+    <Icon name="upload" size={22} />
+    <label for={id}>
+      <strong>Choose a PDF</strong>
+      <span class="muted"> PDF only, up to 5MB</span>
+    </label>
+    <input id={id} name={name} type="file" accept="application/pdf,.pdf" aria-labelledby={`${id}-label`} data-file-input />
+    <div class="file-preview" data-file-preview hidden>
+      <Icon name="file" />
+      <div>
+        <strong data-file-name></strong>
+        <div class="muted" data-file-size></div>
+      </div>
+    </div>
+  </div>
+  <ValidationMessage id={`${id}-error`} />
+</div>

@@ -1,0 +1,31 @@
+---
+import AuthLayout from '../../layouts/AuthLayout.astro';
+---
+
+<AuthLayout
+  title="Confirm sign-in · TRADEPACT"
+  panelTitle="Confirming your link."
+  panelCopy="This screen handles the magic-link callback."
+>
+  <div id="callback-processing">
+    <p class="eyebrow">Magic link</p>
+    <h1 class="heading">Confirming your sign-in…</h1>
+    <p class="lede">Please wait while we check the link.</p>
+  </div>
+  <div id="callback-success" hidden>
+    <p class="eyebrow">Magic link</p>
+    <h1 class="heading">Link confirmed.</h1>
+    <p class="lede">Continuing to onboarding.</p>
+  </div>
+  <div id="callback-error" hidden>
+    <p class="eyebrow">Magic link</p>
+    <h1 class="heading">This link has expired.</h1>
+    <p class="lede">Request a new email and try again.</p>
+    <p style="margin-top:20px"><a href="/auth/check-email">Back to check email</a></p>
+  </div>
+</AuthLayout>
+
+<script>
+  import { initCallback } from '../../scripts/auth';
+  initCallback('confirm');
+</script>

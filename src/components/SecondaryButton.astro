@@ -1,0 +1,20 @@
+---
+interface Props {
+  type?: 'button' | 'submit';
+  id?: string;
+  href?: string;
+  block?: boolean;
+}
+
+const { type = 'button', id, href, block = false } = Astro.props;
+---
+
+{href ? (
+  <a class:list={['btn', 'btn-secondary', { 'btn-block': block }]} href={href} id={id}>
+    <slot />
+  </a>
+) : (
+  <button class:list={['btn', 'btn-secondary', { 'btn-block': block }]} type={type} id={id}>
+    <slot />
+  </button>
+)}

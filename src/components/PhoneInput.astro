@@ -1,0 +1,28 @@
+---
+import TextInput from './TextInput.astro';
+
+interface Props {
+  id?: string;
+  name?: string;
+  label?: string;
+  required?: boolean;
+}
+
+const {
+  id = 'phone',
+  name = 'phone',
+  label = 'Phone number',
+  required = false,
+} = Astro.props;
+---
+
+<TextInput
+  id={id}
+  name={name}
+  label={label}
+  type="tel"
+  required={required}
+  autocomplete="tel"
+  placeholder="07700 900123"
+  inputmode="tel"
+/>

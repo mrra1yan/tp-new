@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../../components/Logo.astro';
+import QuotePreview from '../../components/QuotePreview.astro';
+import PrimaryButton from '../../components/PrimaryButton.astro';
+import SecondaryButton from '../../components/SecondaryButton.astro';
+import StatusFeedback from '../../components/StatusFeedback.astro';
+---
+
+<BaseLayout title="First quote · TRADEPACT">
+  <div class="quote-page">
+    <div style="width:min(980px,100%); margin:0 auto 24px;">
+      <Logo />
+    </div>
+    <div class="quote-layout">
+      <QuotePreview />
+      <aside class="stack">
+        <p class="eyebrow">First quote</p>
+        <h1 class="heading">Send this sample to yourself.</h1>
+        <p class="lede">See how a TRADEPACT quote looks before you price a live job.</p>
+        <PrimaryButton type="button" id="quote-sms">Text it to me</PrimaryButton>
+        <SecondaryButton type="button" id="quote-email" block>Email it instead</SecondaryButton>
+        <button class="text-link" type="button" id="quote-skip">Skip, take me to my dashboard</button>
+        <StatusFeedback tone="success" id="quote-status"><span data-status-text></span></StatusFeedback>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initQuote } from '../../scripts/quote';
+  initQuote('/complete');
+</script>
